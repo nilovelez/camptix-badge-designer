@@ -12,12 +12,16 @@ Planned for milestone 11, moved here by Nilo after bor0's review (November 2026)
 
 ## Integration into WordCamp.org
 
-Waiting for the WordCamp.org team (asked in WordPress/wordcamp.org#2286 on 2026-11-26: https://github.com/WordPress/wordcamp.org/issues/2286#issuecomment-7192242529). Two ways, their call:
+Decided on 2026-11-26 in WordPress/wordcamp.org#2286 (https://github.com/WordPress/wordcamp.org/issues/2286#issuecomment-7192242529 and bor0's answer): Badge Designer stays a standalone plugin, installed on the WordCamp.org network as its own plugin. It has to be hosted in the WordPress.org plugin directory, because WordCamp.org pulls its plugins through `svn:externals` pointing to `https://plugins.svn.wordpress.org/`. One codebase for both uses (below), nothing to keep in sync, and compatibility with CampTix is kept.
 
-- The original plan: a pull request that adds the editor to `camptix-badge-generator` as a folder inside that plugin (see "Name, and the road to WordCamp.org" in `docs/decisions.md`).
-- The alternative Nilo proposed: keep Badge Designer as a standalone plugin, hosted on GitHub (or in the plugin directory if needed), installed on the WordCamp.org network as its own plugin. One codebase for both uses (below), nothing to keep in sync.
+Before publishing it in the directory:
 
-Either way, go through `docs/integration-tests.md` before it goes live on WordCamp.org.
+- The standalone use without CampTix (below) must be done.
+- The plugin includes at least one default badge design of its own. Today the only sample design is the one on the WordCamp Europe 2025 badge, in the sandbox.
+- Rethink the release process: deploy to SVN instead of zips on GitHub. `build/` is not in Git, and what WordCamp.org runs comes from SVN.
+- Publishing in the directory is Nilo's (he wants it treated as a community plugin), and so are the committers.
+
+Go through `docs/integration-tests.md` before it goes live on WordCamp.org.
 
 ## Standalone use without CampTix (decided by Nilo, November 2026)
 
@@ -27,4 +31,4 @@ From a request by Benni in #2286: his WordCamp prints each attendee's Wi-Fi user
 2. Assign each column: the standard CampTix export columns are recognized, the rest are assigned by hand or left out. Assigned columns become text box variables.
 3. Upload a new version to replace it, keeping the assignments when the columns match.
 
-With CampTix active, as on a WordCamp site, the upload option never shows and the attendee list is never touched: the attendees come from CampTix as now. Today's CSV mode (`test-data/`, development only) becomes this. Releases of the standalone plugin as zips on GitHub (decided by Nilo). Not started: it needs Nilo's OK as a milestone.
+With CampTix active, as on a WordCamp site, the upload option never shows and the attendee list is never touched: the attendees come from CampTix as now. Today's CSV mode (`test-data/`, development only) becomes this. It is the next piece of work, and must be ready before the plugin is published in the directory. Not started: it needs Nilo's OK as a milestone.
